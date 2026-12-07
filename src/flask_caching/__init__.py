@@ -173,7 +173,7 @@ _AnyCachedFunction: TypeAlias = (
 
 class CachedResponse(Response):
     """
-    views wraped by @cached can return this (which inherits from flask.Response)
+    views wrapped by @cached can return this (which inherits from flask.Response)
     to override the cache TTL dynamically
 
     .. versionchanged:: 2.5.2
@@ -1181,8 +1181,8 @@ class Cache:
                          after the cached value.
 
         :param response_filter: Default None. If not None, the callable is
-                                invoked after the cached funtion evaluation,
-                                and is given one arguement, the response
+                                invoked after the cached function evaluation,
+                                and is given one argument, the response
                                 content. If the callable returns False, the
                                 content will not be cached. Useful to prevent
                                 caching of code 500 responses.

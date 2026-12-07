@@ -31,7 +31,7 @@ will print a warning.
 
 The custom serializer must implement ``dump``, ``dumps``, ``load`` and ``loads``.
 
-The serializer is assigend to :attr:`Cache.cache.serializer`, for example::
+The serializer is assigned to :attr:`Cache.cache.serializer`, for example::
 
     cache.cache.serializer = JSONSerializer()
 

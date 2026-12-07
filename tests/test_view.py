@@ -244,7 +244,7 @@ def test_generate_cache_key_from_different_view(app, cache):
     assert view_cake.cake_cache_key == view_pie.cake_cache_key
 
 
-# rename/move to seperate module?
+# rename/move to separate module?
 def test_cache_key_property(app, cache):
     @app.route("/")
     @cache.cached(5)
@@ -436,7 +436,7 @@ def test_generate_cache_key_from_query_string(app, cache):
 
 def test_generate_cache_key_from_query_string_repeated_paramaters(app, cache):
     """Test the _make_cache_key_query_string() cache key maker's support for
-    repeated query paramaters
+    repeated query parameters
 
     URL params can be repeated with different values. Flask's MultiDict
     supports them

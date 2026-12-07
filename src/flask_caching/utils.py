@@ -33,7 +33,7 @@ _Timeout: TypeAlias = int | timedelta
 
 def normalize_timeout(timeout: _Timeout | str | None) -> int | None:
     """Convert a ``timedelta`` timeout to whole seconds. A subsecond timeout
-    (i.e. miliseconds) is rounded up to a whole second.
+    (i.e. milliseconds) is rounded up to a whole second.
     A subsecond timeout does not turn into ``0``!
     """
     if isinstance(timeout, str):
