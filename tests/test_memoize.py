@@ -1171,3 +1171,24 @@ def test_memoize_function_ignore_kwarg(app, cache):
             return a + b + random.randrange(0, 100000)
 
         assert big_foo(5, 2) == big_foo(5, b=3)
+
+
+def test_delete_memoized_false_valued_instance_keeps_other_instances(app, cache):
+    class Example:
+        def __init__(self):
+            self.calls = 0
+
+        def __bool__(self):
+            return False
+
+        @cache.memoize()
+        def value(self, argument):
+            self.calls += 1
+            return self.calls
+
+    with app.test_request_context():
+        first, second = Example(), Example()
+        assert first.value(3) == second.value(3) == 1
+        cache.delete_memoized(first.value)
+        assert first.value(3) == 2
+        assert second.value(3) == 1
