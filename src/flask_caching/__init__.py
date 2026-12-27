@@ -48,6 +48,7 @@ from .utils import _Timeout
 from .utils import function_namespace
 from .utils import get_arg_default
 from .utils import get_arg_names
+from .utils import get_function_parameters
 from .utils import get_id
 from .utils import join_generator
 from .utils import make_template_fragment_key as make_template_fragment_key
@@ -984,6 +985,7 @@ class Cache:
         # we need to pass these further
         kw_keys_remaining = [key for key in kwargs if key not in args_to_ignore]
         arg_names = get_arg_names(f)
+        arg_kinds = [p.kind for p in get_function_parameters(f)[: len(arg_names)]]
         args_len = len(arg_names)
 
         for i in range(args_len):
@@ -1005,7 +1007,9 @@ class Cache:
                     )
                 arg = get_id(args[0])
                 arg_num += 1
-            elif arg_names[i] in kwargs:
+            elif arg_names[i] in kwargs and (
+                arg_kinds[i] != inspect.Parameter.POSITIONAL_ONLY
+            ):
                 arg = kwargs[arg_names[i]]
                 kw_keys_remaining.pop(kw_keys_remaining.index(arg_names[i]))
             elif arg_num < len(args):

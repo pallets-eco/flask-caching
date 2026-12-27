@@ -4,6 +4,9 @@ Changelog
 Unreleased
 ----------
 
+- ``@memoize`` includes positional-only parameters in the cache key
+  instead of colliding calls that differ only in that argument.
+  :issue:`725`
 - Add support for Python 3.15.
 - Preserve a zero timeout on ``CachedResponse`` so it disables expiration
   instead of falling back to the decorator's timeout.

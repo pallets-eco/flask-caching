@@ -50,6 +50,41 @@ def test_memoize_falsy_default_argument(app, cache):
         assert runs == [(1, None), (1, 0)]
 
 
+def test_memoize_positional_only_argument(app, cache):
+    with app.test_request_context():
+        runs = []
+
+        @cache.memoize()
+        def f(a, /, b=10):
+            runs.append((a, b))
+            return f"{a}:{b}"
+
+        # The positional-only value must be part of the key even when
+        # the following argument is passed by keyword or omitted.
+        assert f(10) == "10:10"
+        assert f(1, b=10) == "1:10"
+        assert f(1) == "1:10"
+        assert f(1, 10) == "1:10"
+        assert runs == [(10, 10), (1, 10)]
+
+
+def test_memoize_positional_only_name_in_kwargs(app, cache):
+    with app.test_request_context():
+        runs = []
+
+        @cache.memoize()
+        def f(a, /, **kwargs):
+            runs.append((a, kwargs))
+            return f"{a}:{kwargs.get('a')}"
+
+        # A keyword with the same name as a positional-only parameter
+        # lands in **kwargs and must not replace the positional value.
+        assert f(2) == "2:None"
+        assert f(1, a=2) == "1:2"
+        assert f(1, a=2) == "1:2"
+        assert runs == [(2, {}), (1, {"a": 2})]
+
+
 def test_memoize_hashes(app, cache, hash_method, clock):
     with app.test_request_context():
 
