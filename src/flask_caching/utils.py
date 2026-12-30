@@ -85,7 +85,8 @@ def get_arg_names(f: Callable[..., Any]) -> list[str]:
     return [
         parameter.name
         for parameter in get_function_parameters(f)
-        if parameter.kind == parameter.POSITIONAL_OR_KEYWORD
+        if parameter.kind
+        in (parameter.POSITIONAL_ONLY, parameter.POSITIONAL_OR_KEYWORD)
     ]
 
 
