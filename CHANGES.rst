@@ -4,6 +4,8 @@ Changelog
 Unreleased
 ----------
 
+- Keep memoized results of other instances when ``delete_memoized`` is called
+  on a bound method of an instance that evaluates to false. :issue:`700`
 - Add support for Python 3.15.
 - Preserve a zero timeout on ``CachedResponse`` so it disables expiration
   instead of falling back to the decorator's timeout.
